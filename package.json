@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "天光尺 SunScale — 本地离线的摄影天光规划工具，估算日出、太阳正午、日落、蓝调与金色窗口。",
+  "description": "天光尺 SunScale：本地离线的摄影天光规划工具，估算日出、太阳正午、日落、蓝调与金色窗口。",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check src/solar.js && node --check src/app.js && node --check sw.js && node --check scripts/package.mjs",
+    "check": "node --check src/solar.js && node --check src/app.js && node --check src/intro.js && node --check sw.js && node --check scripts/package.mjs",
     "package": "node scripts/package.mjs"
   },
   "engines": { "node": ">=20" }

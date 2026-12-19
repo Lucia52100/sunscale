@@ -1,16 +1,16 @@
 # 天光尺 SunScale
 
-> 按日期与地点，安排蓝调与金色光线窗口。
+> 先看天光，再定快门。离线摄影天光规划，一眼看清蓝调与金色窗口。
 
 **在线使用：** [lucia52100.github.io/sunscale](https://lucia52100.github.io/sunscale/)  
 **方法说明：** [公式、阈值与适用边界](docs/GUIDE.html)  
 **发布包：** [v1.0.0](https://github.com/Lucia52100/sunscale/releases/tag/v1.0.0)
 
-![天光尺 SunScale 桌面端界面：暖象牙纸底、赭金色太阳轨迹与墨色光线窗口读数](docs/screenshots/desktop.png)
+![天光尺 SunScale 桌面端首屏：夜空蓝底、金色太阳轨迹与深色光线窗口读数](docs/screenshots/desktop.png)
 
-<sub>桌面端完整工作台如上；另见[移动端](docs/screenshots/mobile.png)与[公式指南界面](docs/screenshots/guide-desktop.png)。</sub>
+<sub>桌面端单屏工作台如上；另见[手机端首屏](docs/screenshots/mobile.png)、[公式指南桌面端](docs/screenshots/guide-desktop.png)与[公式指南手机端](docs/screenshots/guide-mobile.png)。</sub>
 
-## 它做什么
+## 一次输入，四个窗口
 
 输入日期、坐标与当地固定 UTC 偏移，规划台会立刻算出：
 
@@ -24,7 +24,7 @@
 
 所有窗口都由**太阳几何高度角**定义，不是含糊的「黄金一小时」。坐标、日期或时区一改，结果立刻重算；完全没有网络请求、账号或云服务。
 
-## 为什么留在本机
+## 留在本机，离线可用
 
 - **不需要定位权限。** 位置坐标仅存在于当前页面的输入框里，不写入服务器、不出现在 URL 中。
 - **没有遥测。** 没有分析 SDK、第三方字体或外链脚本；严格 CSP 把网络连接设为 `'none'`。
@@ -96,6 +96,7 @@ index.html              规划台页面
 styles.css              自适应视觉样式与动效降级
 src/solar.js            太阳高度近似、日出日落与窗口求解
 src/app.js              表单、校验、格式化与界面渲染
+src/intro.js            「工具介绍」弹层的打开、焦点返回与滚动锁定
 sw.js                   离线静态资源缓存
 manifest.webmanifest    PWA 元数据与图标声明
 assets/                 自绘 SVG / PNG 图标

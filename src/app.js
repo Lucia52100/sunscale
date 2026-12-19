@@ -126,8 +126,8 @@
     setText("sky-date", "—");
     $("sky-coords").textContent = "等待有效的日期与坐标";
     $("sky-status").textContent = "太阳日轨";
-    $("sky-note").textContent = "修正左侧标红的输入后，这里会重新给出当天的天光窗口。";
-    stateNote.textContent = "尚未生成结果：请检查左侧的错误提示。";
+    $("sky-note").textContent = "修正标红的输入后，这里会重新给出当天的天光窗口。";
+    stateNote.textContent = "尚未生成结果：请检查标红的错误提示。";
     stateNote.classList.remove("is-warning");
   }
 
