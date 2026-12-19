@@ -1,6 +1,6 @@
 {
   "name": "sunscale",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "天光尺 SunScale：本地离线的摄影天光规划工具，估算日出、太阳正午、日落、蓝调与金色窗口。",

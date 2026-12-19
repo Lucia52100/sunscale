@@ -4,7 +4,7 @@
 
 **在线使用：** [lucia52100.github.io/sunscale](https://lucia52100.github.io/sunscale/)  
 **方法说明：** [公式、阈值与适用边界](docs/GUIDE.html)  
-**发布包：** [v1.0.0](https://github.com/Lucia52100/sunscale/releases/tag/v1.0.0)
+**发布包：** [v1.1.0](https://github.com/Lucia52100/sunscale/releases/tag/v1.1.0)
 
 ![天光尺 SunScale 桌面端首屏：夜空蓝底、金色太阳轨迹与深色光线窗口读数](docs/screenshots/desktop.png)
 
@@ -48,7 +48,7 @@ python -m http.server 6288 --bind 127.0.0.1
 ```powershell
 npm test          # Node 内置测试运行器：太阳位置、窗口、极区、异常输入与静态资产一致性
 npm run check     # 对核心脚本、Service Worker 与打包脚本做语法检查
-npm run package   # 生成可校验收据的 release/sunscale-v1.0.0.zip
+npm run package   # 生成可校验收据的 release/sunscale-v1.1.0.zip
 ```
 
 部署只需把静态文件放在同一个站点目录下；仓库已包含 `.nojekyll`，可直接用于 GitHub Pages 项目站点。
@@ -72,7 +72,7 @@ npm run package   # 生成可校验收据的 release/sunscale-v1.0.0.zip
 | 日期/坐标/UTC 偏移错误输入与无结果提示 | 已验证；错误逐项显示 |
 | 固定 UTC 偏移，包括小数（如 +5:45） | 支持；不自动处理夏令时与历史时区 |
 | 海拔、地形遮挡、天气、云层、色温 | **不在模型内** |
-| 定位、账号、云端保存、分享、登高对地预测 | **不在 v1.0.0 范围** |
+| 定位、账号、云端保存、分享、登高对地预测 | **不在 v1.1.0 范围** |
 | 精密天文、航海/航空/测绘/安全用途 | **不适用** |
 
 ## 浏览器内验证

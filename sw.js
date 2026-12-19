@@ -1,4 +1,4 @@
-const CACHE_NAME = "sunscale-static-v1.0.0-r3";
+const CACHE_NAME = "sunscale-static-v1.1.0-r1";
 const PRECACHE = [
   "./",
   "./index.html",
