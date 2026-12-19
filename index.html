@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101625">
+  <meta name="description" content="天光尺 SunScale：给摄影师的本地离线日出日落、蓝调时刻与金色窗口计算器。">
+  <title>天光尺 SunScale · 离线摄影天光时刻表</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#planner">直接到天光规划台</a>
+  <div class="night-sky" aria-hidden="true"><i class="star star-a"></i><i class="star star-b"></i><i class="star star-c"></i></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="天光尺 SunScale 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span class="brand-words"><b>天光尺</b><small>SUNSCALE</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主要导航">
+      <a href="#planner">拍前规划</a>
+      <a href="docs/GUIDE.html">公式与边界</a>
+      <a href="https://github.com/Lucia52100/sunscale" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span class="k-line"></span>离线摄影天光工具 <small>FIELD NOTE / 01</small></p>
+        <h1 id="hero-title">先看天光，<br><em>再定快门。</em></h1>
+        <p class="lede">给旅行、扫街与认真等光的人。选定日期和坐标，一眼看清日出日落、蓝调与金色窗口——不用等云图，也不必把位置发给谁。</p>
+        <ul class="chips" aria-label="工具特点">
+          <li>本地计算</li><li>离线可用</li><li>分钟级坐标</li>
+        </ul>
+      </div>
+
+      <aside class="sky-card" aria-label="所选日期的太阳轨迹摘要" aria-live="polite">
+        <div class="sky-top">
+          <span class="sky-code">SKY NOTE <i>/</i> <b id="sky-date">--</b></span>
+          <span class="sky-status" id="sky-status">太阳日轨</span>
+        </div>
+        <div class="place-line">
+          <div>
+            <h2 id="sky-place">上海</h2>
+            <p id="sky-coords">31.2304°N · 121.4737°E · UTC+08:00</p>
+          </div>
+          <span class="alt-badge"><small>正午最高</small><b id="sky-max">--</b></span>
+        </div>
+        <figure class="sun-figure">
+          <svg class="sun-arc" viewBox="0 0 560 250" role="img" aria-labelledby="arc-title">
+            <title id="arc-title">太阳从日出的左端沿弧线到日落右端的示意图</title>
+            <defs>
+              <linearGradient id="arc-gradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7ca5e8"/><stop offset=".48" stop-color="#ffd388"/><stop offset="1" stop-color="#f58762"/>
+              </linearGradient>
+              <radialGradient id="sun-glow">
+                <stop offset="0" stop-color="#fff4ce"/><stop offset=".36" stop-color="#ffc56f" stop-opacity=".78"/><stop offset="1" stop-color="#ffc56f" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path class="arc-wash" d="M48 204 Q280 -70 512 204 L512 204 L48 204 Z"/>
+            <path class="arc-line" d="M48 204 Q280 -70 512 204"/>
+            <line class="horizon-line" x1="28" y1="204" x2="532" y2="204"/>
+            <line class="horizon-tick" x1="48" y1="194" x2="48" y2="222"/><line class="horizon-tick" x1="512" y1="194" x2="512" y2="222"/>
+            <circle class="sun-halo" id="sun-halo" cx="280" cy="122" r="64" fill="url(#sun-glow)"/>
+            <circle class="sun-disc" id="sun-disc" cx="280" cy="122" r="14"/>
+            <path class="ray" d="M280 89v-10M304 99l7-8M327 122h10M304 145l7 8M256 99l-7-8M233 122h-10M256 145l-7 8"/>
+          </svg>
+          <figcaption class="arc-labels">
+            <span><small>日出</small><b id="sky-sunrise">--:--</b></span>
+            <span class="noon-label"><small>太阳正午</small><b id="sky-noon">--:--</b></span>
+            <span class="set-label"><small>日落</small><b id="sky-sunset">--:--</b></span>
+          </figcaption>
+        </figure>
+        <div class="day-light">
+          <span>白昼时长 <small>DAYLIGHT</small></span>
+          <strong id="sky-daylight">--</strong>
+        </div>
+        <p class="sky-note" id="sky-note">黄金时刻在日出后与日落前展开，具体见下方窗口。</p>
+      </aside>
+    </section>
+
+    <section class="planner" id="planner" aria-labelledby="planner-title">
+      <div class="planner-head">
+        <div>
+          <p class="kicker"><span class="k-line"></span>天光规划台 <small>QUICK PLANNER</small></p>
+          <h2 id="planner-title">把地点和日期交给它。</h2>
+        </div>
+        <p class="local-note"><span class="lock-dot" aria-hidden="true"></span>免登录 · 无定位请求 · 只在你的浏览器里计算</p>
+      </div>
+
+      <div class="workbench">
+        <form class="field-card" id="planner-form" novalidate aria-label="日期与地点输入">
+          <div class="card-heading">
+            <span class="step">01</span>
+            <div><h3>日期与坐标</h3><p>改一个数，右边立即重算。</p></div>
+          </div>
+          <div class="fields">
+            <div class="field field-wide">
+              <label for="date">拍摄日期 <span>LOCAL DATE</span></label>
+              <div class="date-row">
+                <input id="date" name="date" type="date" required aria-describedby="date-error">
+                <button class="mini-button" id="today-button" type="button">回到今天</button>
+              </div>
+              <p class="field-error" id="date-error" hidden></p>
+            </div>
+            <div class="field field-wide">
+              <label for="preset">快速地点 <span>PRESET</span></label>
+              <div class="select-shell"><select id="preset" name="preset"></select></div>
+              <p class="hint">也可在下方直接输入任何经纬度。</p>
+            </div>
+            <div class="field">
+              <label for="latitude">纬度 <span>LAT / °</span></label>
+              <input id="latitude" name="latitude" type="number" inputmode="decimal" step="any" min="-90" max="90" required aria-describedby="latitude-error" autocomplete="off">
+              <p class="field-error" id="latitude-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="longitude">经度 <span>LON / °</span></label>
+              <input id="longitude" name="longitude" type="number" inputmode="decimal" step="any" min="-180" max="180" required aria-describedby="longitude-error" autocomplete="off">
+              <p class="field-error" id="longitude-error" hidden></p>
+            </div>
+            <div class="field field-wide">
+              <label for="timezone">当地固定 UTC 偏移 <span>UTC OFFSET / HOURS</span></label>
+              <input id="timezone" name="timezone" type="number" inputmode="decimal" step="0.25" min="-12" max="14" required aria-describedby="timezone-error timezone-hint" autocomplete="off">
+              <p class="hint" id="timezone-hint">例如北京、上海、乌鲁木齐均为 UTC+8；本工具不自动判断夏令时。</p>
+              <p class="field-error" id="timezone-error" hidden></p>
+            </div>
+          </div>
+          <div class="formula-strip">
+            <span>本工具采用</span>
+            <code>太阳中心 −6° → −0.833°</code><i>蓝调</i>
+            <code>−0.833° → +6°</code><i>金色</i>
+          </div>
+        </form>
+
+        <section class="window-card" aria-labelledby="windows-title">
+          <div class="card-heading">
+            <span class="step">02</span>
+            <div><h3 id="windows-title">光线窗口</h3><p id="window-caption">按太阳中心高度分出的四个拍摄时段。</p></div>
+          </div>
+          <div class="result-alert" id="result-alert" role="alert" hidden></div>
+          <div class="windows-grid" id="windows-grid">
+            <article class="window w-blue">
+              <div class="window-top"><span class="window-icon" aria-hidden="true"></span><span class="window-kicker">清晨 <i>·</i> AM</span></div>
+              <h4>蓝调时刻</h4><p>天光渐起，环境光仍是冷调。</p>
+              <strong id="blue-am">--:--–--:--</strong>
+            </article>
+            <article class="window w-gold">
+              <div class="window-top"><span class="window-icon" aria-hidden="true"></span><span class="window-kicker">清晨 <i>·</i> AM</span></div>
+              <h4>金色时刻</h4><p>从日出开始，到太阳升高至 +6°。</p>
+              <strong id="golden-am">--:--–--:--</strong>
+            </article>
+            <article class="window w-gold">
+              <div class="window-top"><span class="window-icon" aria-hidden="true"></span><span class="window-kicker">黄昏 <i>·</i> PM</span></div>
+              <h4>金色时刻</h4><p>太阳回落到 +6° 起，到日落为止。</p>
+              <strong id="golden-pm">--:--–--:--</strong>
+            </article>
+            <article class="window w-blue">
+              <div class="window-top"><span class="window-icon" aria-hidden="true"></span><span class="window-kicker">黄昏 <i>·</i> PM</span></div>
+              <h4>蓝调时刻</h4><p>日落后至民用昏影终，蓝调渐深。</p>
+              <strong id="blue-pm">--:--–--:--</strong>
+            </article>
+          </div>
+          <div class="noon-strip">
+            <div><small>日出 <span>SUNRISE</span></small><b id="sunrise-time">--:--</b></div>
+            <div><small>太阳正午 <span>SOLAR NOON</span></small><b id="solar-noon-time">--:--</b><em id="noon-altitude">--</em></div>
+            <div class="strip-end"><small>日落 <span>SUNSET</span></small><b id="sunset-time">--:--</b></div>
+          </div>
+          <p class="state-note" id="state-note" role="status"></p>
+        </section>
+      </div>
+      <p class="boundary-note"><span>≈</span> 结果取整到分钟，按海平面与平坦地平线的近似模型计算，通常只用于拍前规划。山地遮挡、建筑阴影与高空气象会改变实际光线；重要拍摄请现场早到复核。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>天光尺 <small>SUNSCALE</small> · v1.0.0</span>
+    <span class="footer-mid">把光留给自己，把计算留在本机。</span>
+    <span><a href="docs/GUIDE.html">方法说明</a> · <a href="https://github.com/Lucia52100/sunscale" rel="noopener">源码</a> · MIT</span>
+  </footer>
+
+  <script src="src/solar.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

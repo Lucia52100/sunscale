@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>方法、公式与边界 · 天光尺 SunScale</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="../index.html"><i aria-hidden="true"></i>天光尺 <span>SUNSCALE</span></a>
+      <nav aria-label="文档导航"><a href="../index.html">← 回到规划台</a><a href="../README.md">README</a><a href="https://github.com/Lucia52100/sunscale" rel="noopener">GitHub ↗</a></nav>
+    </header>
+
+    <p class="eyebrow">FIELD GUIDE / v1.0.0</p>
+    <h1>天光背后，<br>是一套可复核的近似。</h1>
+    <p class="lead">天光尺不是天气预报，也不假装是测量仪器。它用透明的太阳位置公式，把「什么时候光大概会变成什么样」变成摄影包里的一张速查表。</p>
+    <ul class="toc" aria-label="本页目录">
+      <li><a href="#clock">钟表与太阳时</a></li><li><a href="#thresholds">三条高度线</a></li><li><a href="#model">太阳位置模型</a></li>
+      <li><a href="#search">逐分钟搜索</a></li><li><a href="#polar">极昼、极夜与缺口</a></li><li><a href="#limits">适用边界</a></li><li><a href="#privacy">隐私与离线</a></li>
+    </ul>
+
+    <main>
+      <section id="clock">
+        <h2><span>01</span> 钟表时间与太阳时不是一回事</h2>
+        <p>规划台里的所有时刻，都是你输入的<strong>当地固定 UTC 偏移</strong>下的钟表时间。太阳正午（solar noon）是太阳中心经过当地子午线的时刻，通常不等于 12:00；它由经度、时区偏移与当天的均时差共同决定。</p>
+        <p>乌鲁木齐使用 UTC+8 的官方钟表，但经度偏西，所以太阳正午可能在 14:00 之后。反过来，成都、西安也会有不同程度的「时差」。这正是规划台固定列出太阳正午的原因：黄金与蓝调窗口以太阳位置为基准，而不是以手机上的整点。</p>
+        <div class="rule warn"><p><strong>不自动判断夏令时。</strong>你在预设里看到的「标准时」使用该城市的标准 UTC 偏移。若拍摄日期实行夏令时，请像当地官方时间那样把 UTC 偏移手动加 1 小时；旅行时以所在地实际时区规则为准。</p></div>
+      </section>
+
+      <section id="thresholds">
+        <h2><span>02</span> 三条高度线，四个拍摄窗口</h2>
+        <p>高度角指<strong>太阳几何中心</strong>相对理想地平线的夹角。天光尺把一天分成以下阈值，并用这些阈值之间的连续时段给出蓝调与金色窗口。</p>
+        <table>
+          <thead><tr><th>太阳中心高度</th><th>状态</th><th>规划台中的窗口</th></tr></thead>
+          <tbody>
+            <tr><td><code>−6° → −0.833°</code></td><td>日出前 / 日落后，太阳在地平线下但天空有明显散射光</td><td><strong>清晨蓝调</strong>：民用晨光始 → 日出<br><strong>黄昏蓝调</strong>：日落 → 民用昏影终</td></tr>
+            <tr><td><code>−0.833° → +6°</code></td><td>太阳穿过地平线并上升到低角度；光线渐暖、影子渐长</td><td><strong>清晨金色</strong>：日出 → 太阳中心达 +6°<br><strong>黄昏金色</strong>：太阳中心降到 +6° → 日落</td></tr>
+            <tr><td><code>−0.833°</code></td><td>日出 / 日落：模型采用上边缘接触地平线的常见近似</td><td>显示在日出、日落与正午摘要</td></tr>
+            <tr><td><code>−6°</code></td><td>民用晨昏蒙影的边界；更低为航海或天文蒙影</td><td>清晨蓝调的起点、黄昏蓝调的终点</td></tr>
+          </tbody>
+        </table>
+        <p><strong>为什么不用日常说的「黄金一小时」？</strong>因为一小时是粗略经验，不是太阳位置定义。在高纬度或某些季节，太阳升降缓慢，从地平线到 +6° 可能要很久；赤道附近则很快。天光尺给出的是与日期、纬度一致的太阳高度阈值窗口，方便你按实际光线而不是钟表整点安排拍摄。</p>
+        <p><span class="tag">注意</span> 这里的「蓝调」「金色」是摄影习惯叫法，不是颜色预测。云量、气溶胶、湿度、城市灯光和相机白平衡都会改变实际观感。</p>
+      </section>
+
+      <section id="model">
+        <h2><span>03</span> 使用的太阳位置近似</h2>
+        <p>计算在浏览器本地完成，没有网络调用，也不依赖定位权限。核心是 NOAA 风格的太阳位置近似：以当天年积日 <code>n</code> 和 UTC 日内时间小数生成分数年参数 <code>γ</code>，再估算均时差与太阳赤纬。</p>
+        <div class="formula">γ = 2π / 365 × (n − 1 + (hour_UTC − 12) / 24)<br>EoT(min) = 229.18 × (0.000075 + 0.001868 cosγ − 0.032077 sinγ − 0.014615 cos2γ − 0.040849 sin2γ)<br>δ = 0.006918 − 0.399912 cosγ + 0.070257 sinγ − 0.006758 cos2γ + 0.000907 sin2γ − 0.002697 cos3γ + 0.00148 sin3γ</div>
+        <p>把经度、UTC 时间与均时差换成真太阳时角 <code>H</code>；再代入纬度 <code>φ</code>、赤纬 <code>δ</code> 的球面几何：</p>
+        <div class="formula">sin(h) = sinφ · sinδ + cosφ · cosδ · cosH</div>
+        <p>其中 <code>h</code> 即规划台使用与显示的太阳中心几何高度角。<code>γ</code> 使用 365 天年近似，均时差与赤纬用有限余弦级数估算；这是一套常见、轻量、可离线运行的模型，不是 JPL 星历或天文台精密历表。</p>
+      </section>
+
+      <section id="search">
+        <h2><span>04</span> 从逐分钟采样到过零定位</h2>
+        <p>给定当地日期与固定 UTC 偏移 <code>tz</code>，先把当地日历日的起点与终点换算成 UTC 毫秒，然后每分钟采样一次太阳高度。正午取采样最大值附近，再用三分搜索细化。</p>
+        <ol>
+          <li>分别寻找穿过 <code>−6°</code>、<code>−0.833°</code>、<code>+6°</code> 的上升与下降交点；由于每日高度曲线可能因时区选日而包含两个峰谷，交点不只取第一条，而是在正午前取最靠近正午的上升交点、正午后取最靠近正午的下降交点。</li>
+          <li>一旦相邻分钟跨越阈值，就在这一分钟内二分约 20 次，把交点定位到秒级以下；界面最后仍四舍五入到分钟。</li>
+          <li>正午的太阳高度是该日最高高度；最小值来自逐分钟采样的最低点。白昼时长是日落减日出（仅当两者都存在）。</li>
+        </ol>
+        <p>由于模型分辨率、分钟取整、均时差近似和阈值定义，结果应与常见天文年历或摄影规划工具对照使用；不同工具相差 1–3 分钟甚至更多并不罕见，不应把分钟数当作精确到秒的承诺。</p>
+      </section>
+
+      <section id="polar">
+        <h2><span>05</span> 极昼、极夜与未形成的窗口</h2>
+        <p>高纬度地区的太阳可能整日不越过 <code>−0.833°</code>，或者整日不落到该高度以下。规划台会保留太阳正午与最高/最低高度，但不会为了凑齐四个时间而编造窗口。</p>
+        <ul>
+          <li><strong>极昼（polar-day）</strong>：当天最低高度仍高于 <code>−0.833°</code>，没有日出与日落。白昼摘要显示 24 小时，蓝调与金色卡显示 <code>—</code>，并明确提示是极昼。太阳仍可能穿过 <code>+6°</code> 阈值，但本工具不把它拼成四段常规窗口。</li>
+          <li><strong>极夜（polar-night）</strong>：当天最高高度仍低于 <code>−0.833°</code>，没有日出与日落。白昼显示 0 小时。如果中午前后太阳到达 <code>−6°</code> 以上，规划台仍可能显示民用晨光/昏影的说明（例如特罗姆瑟冬至附近约 09:30–13:53，UTC+1），但不会强行把它称作蓝调或金色窗口。</li>
+          <li><strong>只有部分阈值</strong>：即使不是完整极昼/极夜，某天也可能没有穿过 −6° 或 +6°；对应窗口保持 <code>—</code>，状态提示会解释。</li>
+        </ul>
+        <p>极点附近太阳高度在一天里变化很小；对 90°N/S 输入，正午仍可给出，但太阳日界线的经度意义变得模糊。极区拍摄请优先依据现场与专业星历，不要把纯几何模型用于航行、测绘或生命安全决策。</p>
+      </section>
+
+      <section id="limits">
+        <h2><span>06</span> 摄影用近似，不是现场测光表</h2>
+        <ul>
+          <li><strong>海平面与平坦地平线</strong>：模型不计算海拔造成的下倾斜压、山峰、峡谷、建筑、树林或云层遮挡。高海拔可能让日落时间与低地有差别；山谷里的蓝调也可能比海平面模型更早变暗。</li>
+          <li><strong>折射与天气</strong>：−0.833° 已把平均折射与太阳视半径合并成一个常用近似，但实际折射随气温、气压变化；厚云、雾霾、沙尘会改变色温与亮度，但不在这套几何模型里。</li>
+          <li><strong>时区规则</strong>：只使用手动输入的固定偏移，不解析 IANA 时区数据库，不自动处理夏令时、历史时区变更或整日边界变更。跨到另一天时，日期按当地固定偏移的日历日理解。</li>
+          <li><strong>取整</strong>：界面四舍五入到分钟。分段时长与端点显示可能因分别取整而相差一分钟；复制或记录计划时请留出余量。</li>
+          <li><strong>不是专业天文/安全工具</strong>：不用于航海、航空、测绘、宗教活动精确推算或任何生命安全决策。重要拍摄请提前到场踩点，并保留 10–20 分钟余量。</li>
+        </ul>
+      </section>
+
+      <section id="privacy">
+        <h2><span>07</span> 本地计算、离线可用</h2>
+        <p>天光尺不需要账号、定位权限、分析脚本、Cookie 或第三方字体。你输入的日期、经纬度与 UTC 偏移不会离开浏览器，也没有保存到服务器；页面不发起网络数据请求（CSP 的 <code>connect-src 'none'</code> 进一步限制连接）。</p>
+        <p>首次访问后，静态资源由 Service Worker 缓存。离线也能打开、计算和查看本说明（只要浏览器允许为本站启用缓存；清除站点数据会移除缓存）。所有代码都在仓库里，可自行审阅、Fork、离线部署或嵌入其他工作流（MIT 许可）。</p>
+      </section>
+    </main>
+
+    <footer class="footer"><span>天光尺 SunScale · v1.0.0 · MIT</span><span>给认真等光的人。重要拍摄请提前到场复核。</span></footer>
+  </div>
+</body>
+</html>

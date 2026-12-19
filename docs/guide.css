@@ -1,0 +1,41 @@
+:root { --bg:#101625; --panel:#172133; --line:rgba(161,184,224,.16); --ink:#f7f3eb; --muted:#a9b4ca; --gold:#ffd28a; --blue:#9ac2ff; --mono:Consolas,"SFMono-Regular",monospace; --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; --serif:Georgia,"Noto Serif SC","Songti SC",serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; color:var(--ink); background:radial-gradient(900px 500px at 90% 0, #202d4c 0, transparent 70%),var(--bg); font-family:var(--sans); line-height:1.9; -webkit-font-smoothing:antialiased; }
+a { color:var(--gold); text-underline-offset:4px; }
+a:hover { color:#fff1d1; }
+.page { max-width:900px; margin:0 auto; padding:0 26px 70px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:25px 0 20px; border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; font-family:var(--serif); font-size:20px; font-weight:600; letter-spacing:.1em; }
+.brand i { display:inline-block; width:28px; height:28px; border:1px solid rgba(255,210,138,.4); border-radius:50%; background:radial-gradient(circle at 50% 44%, #ffe3a4 0 27%, transparent 29%), linear-gradient(180deg, #223052 0 64%, #d79963 64% 69%, #151e33 70%); }
+.topbar nav { display:flex; gap:20px; font-size:12px; }
+.topbar nav a { text-decoration:none; }
+.eyebrow { margin:54px 0 13px; color:var(--gold); font-family:var(--mono); font-size:10px; letter-spacing:.19em; }
+h1 { margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(36px,6vw,58px); letter-spacing:-.03em; line-height:1.25; }
+.lead { max-width:700px; margin:21px 0 0; color:#b8c5db; font-size:15px; }
+.toc { display:flex; flex-wrap:wrap; gap:8px 10px; margin:29px 0 39px; padding:0; list-style:none; }
+.toc a { display:block; padding:6px 12px; border:1px solid var(--line); border-radius:99px; color:#c5d3e9; text-decoration:none; font-size:12px; }
+.toc a:hover { border-color:rgba(255,210,138,.55); }
+section { padding:29px 0 5px; border-top:1px solid var(--line); scroll-margin-top:15px; }
+h2 { display:flex; align-items:baseline; gap:12px; margin:0 0 13px; font-family:var(--serif); font-weight:500; font-size:25px; letter-spacing:.01em; }
+h2 span { color:var(--gold); font-family:var(--mono); font-size:10px; letter-spacing:.06em; }
+h3 { margin:24px 0 7px; color:#e6edf8; font-size:15px; font-weight:600; letter-spacing:.025em; }
+p { margin:8px 0 13px; color:#b6c3d9; font-size:14px; }
+ul,ol { margin:8px 0 16px; padding-left:1.35em; color:#b6c3d9; font-size:14px; }
+li { margin:5px 0; padding-left:3px; }
+strong { color:#f4f0e6; font-weight:600; }
+code { padding:2px 6px; color:#e0d1b2; background:rgba(255,210,138,.07); border-radius:5px; font-family:var(--mono); font-size:.89em; }
+.rule { margin:17px 0; padding:16px 19px; border:1px solid rgba(154,194,255,.22); border-radius:13px; background:rgba(32,49,80,.45); }
+.rule p:last-child { margin-bottom:0; }
+.formula { margin:12px 0; padding:14px 17px; overflow-x:auto; white-space:nowrap; color:#e9ddc2; background:#0d1627; border:1px solid var(--line); border-radius:11px; font-family:var(--mono); font-size:12px; line-height:1.85; }
+table { width:100%; margin:15px 0 21px; border-collapse:collapse; font-size:13px; }
+th { color:#d2deef; text-align:left; font-weight:600; background:rgba(255,255,255,.035); }
+th,td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+td:first-child { white-space:nowrap; color:#edf3ff; }
+td code { white-space:nowrap; }
+.tag { display:inline-block; padding:2px 8px; border:1px solid rgba(154,194,255,.26); border-radius:99px; color:#b6d4ff; font-size:11px; }
+.warn { border-color:rgba(255,210,138,.27); background:rgba(101,74,37,.18); }
+.footer { margin-top:38px; padding-top:20px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 20px; color:#788ba8; font-size:11px; }
+:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
+@media (max-width:600px) { .page { padding:0 18px 45px; } .topbar { align-items:flex-start; flex-direction:column; gap:8px; padding-top:18px; } .topbar nav { gap:17px; } .eyebrow { margin-top:36px; } p,ul,ol { font-size:13px; } th,td { padding:9px 7px; font-size:12px; } td:first-child { white-space:normal; } .formula { font-size:11px; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
