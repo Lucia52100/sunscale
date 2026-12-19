@@ -1,8 +1,10 @@
-const CACHE_NAME = "sunscale-static-v1.0.0";
+const CACHE_NAME = "sunscale-static-v1.0.0-r2";
 const PRECACHE = [
   "./",
   "./index.html",
   "./styles.css",
+  "./assets/fonts/noto-sans-sc.woff2",
+  "./assets/fonts/noto-serif-sc.woff2",
   "./src/solar.js",
   "./src/app.js",
   "./manifest.webmanifest",

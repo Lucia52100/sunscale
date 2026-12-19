@@ -1,7 +1,7 @@
 {
   "name": "天光尺 SunScale · 离线摄影天光时刻表",
   "short_name": "天光尺",
-  "description": "给摄影师的本地离线日出日落、蓝调与金色窗口规划工具。",
+  "description": "本地离线的摄影天光规划工具，估算日出、太阳正午、日落、蓝调与金色窗口。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",

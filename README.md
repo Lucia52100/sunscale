@@ -1,12 +1,14 @@
 # 天光尺 SunScale
 
-> 先看天光，再定快门。给旅行、扫街与认真等光的人——一个本地、离线的摄影师天光时刻规划工具。
+> 按日期与地点，安排蓝调与金色光线窗口。
 
 **在线使用：** [lucia52100.github.io/sunscale](https://lucia52100.github.io/sunscale/)  
 **方法说明：** [公式、阈值与适用边界](docs/GUIDE.html)  
 **发布包：** [v1.0.0](https://github.com/Lucia52100/sunscale/releases/tag/v1.0.0)
 
-![天光尺 SunScale 桌面端界面](docs/screenshots/desktop.png)
+![天光尺 SunScale 桌面端界面：暖象牙纸底、赭金色太阳轨迹与墨色光线窗口读数](docs/screenshots/desktop.png)
+
+<sub>桌面端完整工作台如上；另见[移动端](docs/screenshots/mobile.png)与[公式指南界面](docs/screenshots/guide-desktop.png)。</sub>
 
 ## 它做什么
 

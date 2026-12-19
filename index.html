@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#101625">
-  <meta name="description" content="天光尺 SunScale：给摄影师的本地离线日出日落、蓝调时刻与金色窗口计算器。">
-  <title>天光尺 SunScale · 离线摄影天光时刻表</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="天光尺 SunScale：面向摄影师的离线天光规划工具。按日期、经纬度与 UTC 偏移估算日出、太阳正午、日落、蓝调时刻与金色窗口，所有计算在本机完成。">
+  <title>天光尺 SunScale｜摄影天光窗口与离线拍摄规划</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#planner">直接到天光规划台</a>
+  <a class="skip-link" href="#planner">直接到天光规划</a>
   <div class="night-sky" aria-hidden="true"><i class="star star-a"></i><i class="star star-b"></i><i class="star star-c"></i></div>
 
   <header class="site-header">
@@ -32,11 +32,11 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker"><span class="k-line"></span>离线摄影天光工具 <small>FIELD NOTE / 01</small></p>
-        <h1 id="hero-title">先看天光，<br><em>再定快门。</em></h1>
-        <p class="lede">给旅行、扫街与认真等光的人。选定日期和坐标，一眼看清日出日落、蓝调与金色窗口——不用等云图，也不必把位置发给谁。</p>
+        <p class="kicker"><span class="k-line"></span>SUNSCALE 离线天光规划 <small>FIELD ALMANAC / 01</small></p>
+        <h1 id="hero-title">把天光时刻，<br><em>排进拍摄计划。</em></h1>
+        <p class="lede">天光尺根据拍摄日期、经纬度和当地 UTC 偏移，估算日出、太阳正午、日落，以及清晨与黄昏的蓝调、金色窗口。适合旅行、街头与风光拍摄前安排行程；无需登录，不请求定位，所有计算在本机完成。</p>
         <ul class="chips" aria-label="工具特点">
-          <li>本地计算</li><li>离线可用</li><li>分钟级坐标</li>
+          <li>本机计算</li><li>离线可用</li><li>分钟级精度</li>
         </ul>
       </div>
 
@@ -81,24 +81,24 @@
           <span>白昼时长 <small>DAYLIGHT</small></span>
           <strong id="sky-daylight">--</strong>
         </div>
-        <p class="sky-note" id="sky-note">黄金时刻在日出后与日落前展开，具体见下方窗口。</p>
+        <p class="sky-note" id="sky-note">金色与蓝调窗口依据太阳中心高度划分，具体时段见下方。</p>
       </aside>
     </section>
 
     <section class="planner" id="planner" aria-labelledby="planner-title">
       <div class="planner-head">
         <div>
-          <p class="kicker"><span class="k-line"></span>天光规划台 <small>QUICK PLANNER</small></p>
-          <h2 id="planner-title">把地点和日期交给它。</h2>
+          <p class="kicker"><span class="k-line"></span>拍摄天光规划 <small>LIGHT PLANNER</small></p>
+          <h2 id="planner-title">按日期与地点，安排光线窗口。</h2>
         </div>
-        <p class="local-note"><span class="lock-dot" aria-hidden="true"></span>免登录 · 无定位请求 · 只在你的浏览器里计算</p>
+        <p class="local-note"><span class="lock-dot" aria-hidden="true"></span>无需登录 · 不请求定位 · 仅在当前浏览器计算</p>
       </div>
 
       <div class="workbench">
         <form class="field-card" id="planner-form" novalidate aria-label="日期与地点输入">
           <div class="card-heading">
             <span class="step">01</span>
-            <div><h3>日期与坐标</h3><p>改一个数，右边立即重算。</p></div>
+            <div><h3>日期与坐标</h3><p>修改任一参数，光线窗口将立即重算。</p></div>
           </div>
           <div class="fields">
             <div class="field field-wide">
@@ -141,7 +141,7 @@
         <section class="window-card" aria-labelledby="windows-title">
           <div class="card-heading">
             <span class="step">02</span>
-            <div><h3 id="windows-title">光线窗口</h3><p id="window-caption">按太阳中心高度分出的四个拍摄时段。</p></div>
+            <div><h3 id="windows-title">光线窗口</h3><p id="window-caption">按太阳中心高度划分的四段拍摄时间。</p></div>
           </div>
           <div class="result-alert" id="result-alert" role="alert" hidden></div>
           <div class="windows-grid" id="windows-grid">
@@ -180,8 +180,8 @@
 
   <footer class="site-footer">
     <span>天光尺 <small>SUNSCALE</small> · v1.0.0</span>
-    <span class="footer-mid">把光留给自己，把计算留在本机。</span>
-    <span><a href="docs/GUIDE.html">方法说明</a> · <a href="https://github.com/Lucia52100/sunscale" rel="noopener">源码</a> · MIT</span>
+    <span class="footer-mid">为拍摄前的时间安排，提供可复核的天光参考。</span>
+    <span><a href="docs/GUIDE.html">方法与边界</a> · <a href="https://github.com/Lucia52100/sunscale" rel="noopener">源代码</a> · MIT</span>
   </footer>
 
   <script src="src/solar.js"></script>
